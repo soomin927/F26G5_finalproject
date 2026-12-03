@@ -10,7 +10,7 @@
 | Members | 송수민 오소민 이다영 |
 | Selected textbook lesson | Lesson 3 |
 | Lesson topic | Hello Around the World |
-| Target learners | [School level and grade] |
+| Target learners | 중학교 1학년 중급 |
 | Lesson duration | [e.g., 45 minutes] |
 | Learning Focus 1 | [Language learning area] |
 | Learning Focus 2 | [Language learning area] |
