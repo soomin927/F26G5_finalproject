@@ -49,7 +49,10 @@ Adjust the stages and time allocation as needed.]
 
 **Learning Objective**
 
-[What will students learn through this activity?]
+By the end of the lesson, students will be able to:
+
+- Students will understand the meanings and pronunciations of new vocabulary words.
+- Students will be able to understand the main idea and specific details of the story and identify different greeting customs and their cultural meanings.
 
 **Activity Description**
 
