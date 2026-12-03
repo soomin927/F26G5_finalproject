@@ -2,23 +2,13 @@
 
 # 🎓 Final Project: [Project Title]
 
-> **Template Instructions**
->
-> This template provides a basic structure for your final project.
-> You may add, modify, or reorganize sections as needed to suit
-> your lesson design.
->
-> Replace the placeholders with your own content.
-> You may delete these instructions and other guiding questions
-> after copying this template into your README.md file.
-
 ## 1. Project Information
 
 | Item | Description |
 |---|---|
-| Group | Group [Number] |
-| Members | [Names] |
-| Selected textbook lesson | Lesson [3 or 5] |
+| Group | Group [5] |
+| Members | [송수민 오소민 이다영] |
+| Selected textbook lesson | Lesson [3] |
 | Lesson topic | [Topic] |
 | Target learners | [School level and grade] |
 | Lesson duration | [e.g., 45 minutes] |
