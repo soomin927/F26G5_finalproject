@@ -9,7 +9,7 @@
 | Group | Group 5 |
 | Members | 송수민 오소민 이다영 |
 | Selected textbook lesson | Lesson 3 |
-| Lesson topic | [Topic] |
+| Lesson topic | Hello Around the World |
 | Target learners | [School level and grade] |
 | Lesson duration | [e.g., 45 minutes] |
 | Learning Focus 1 | [Language learning area] |
