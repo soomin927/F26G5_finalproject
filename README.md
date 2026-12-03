@@ -11,9 +11,9 @@
 | Selected textbook lesson | Lesson 3 |
 | Lesson topic | Hello Around the World |
 | Target learners | 중학교 1학년 중급 |
-| Lesson duration | [e.g., 45 minutes] |
-| Learning Focus 1 | [Language learning area] |
-| Learning Focus 2 | [Language learning area] |
+| Lesson duration |  45 minutes |
+| Learning Focus 1 | Reading |
+| Learning Focus 2 | Vocabulary |
 | Streamlit website | [Website link] |
 | Video tour | [Video link] |
 
