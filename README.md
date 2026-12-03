@@ -19,7 +19,7 @@
 
 ## 2. Lesson Overview
 
-[This lesson focuses on greeting customs around the world and is designed for first-year middle school students with an intermediate level of English proficiency. The lesson aims to develop students’ vocabulary knowledge and reading comprehension skills. Students will first learn the meanings of key vocabulary and then use their vocabulary knowledge to read and understand the passage.]
+This lesson focuses on greeting customs around the world and is designed for first-year middle school students with an intermediate level of English proficiency. The lesson aims to develop students’ vocabulary knowledge and reading comprehension skills. Students will first learn the meanings of key vocabulary and then use their vocabulary knowledge to read and understand the passage.
 
 ### Learning Objectives
 
