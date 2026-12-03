@@ -25,9 +25,8 @@ This lesson focuses on greeting customs around the world and is designed for fir
 
 By the end of the lesson, students will be able to:
 
-- [Learning objective related to Focus 1]
-- [Learning objective related to Focus 2]
-- [Additional learning objective, if needed]
+- Students will understand the meanings and pronunciations of new vocabulary words.
+- Students will be able to understand the main idea and specific details of the story and identify different greeting customs and their cultural meanings.
 
 ## 3. Lesson Plan
 
