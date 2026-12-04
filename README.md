@@ -33,13 +33,15 @@ By the end of the lesson, students will be able to:
 [Describe the overall sequence of your lesson.
 Adjust the stages and time allocation as needed.]
 
+## 3. Lesson Plan
+
 | Stage | Time | Teacher Activities | Learner Activities | Digital Resources |
 |---|---:|---|---|---|
-| Introduction | [ ] min | | | |
-| Learning Activity 1 | [ ] min | | | |
-| Learning Activity 2 | [ ] min | | | |
-| Review and Assessment | [ ] min | | | |
-| **Total** | **[ ] min** | | | |
+| Introduction | 5 min | 세계 여러 나라의 인사 문화를 소개하고 학습 목표를 제시한다. | 다양한 나라의 인사 문화에 대한 배경지식과 경험을 공유한다. | PPT |
+| Learning Activity 1 (Vocabulary) | 15 min | 본문에 등장하는 핵심 어휘를 소개하고, 앱을 활용한 어휘 학습 활동을 안내한다. | 앱을 활용하여 핵심 어휘의 의미를 학습하고 어휘 관련 문제를 풀며 이해도를 확인한다. | Vocabulary Learning App |
+| Learning Activity 2 (Reading) | 20 min | 앞서 학습한 어휘를 바탕으로 본문을 읽도록 안내하고, 필요한 경우 학습을 지원한다. | 학습한 어휘를 바탕으로 본문을 읽고 내용을 파악하며, 독해 문제를 해결한다. | Reading Learning App |
+| Review and Assessment | 5 min | 핵심 어휘와 본문의 주요 내용을 복습하고 학습 결과에 대한 피드백을 제공한다. | 학습한 어휘와 본문 내용을 복습하고 퀴즈를 통해 자신의 이해도를 확인한다. | Review Quiz |
+| **Total** | **45 min** | | | |
 
 ## 4. Learning Activities
 
