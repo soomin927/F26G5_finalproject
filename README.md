@@ -37,15 +37,15 @@ Adjust the stages and time allocation as needed.]
 
 | Stage | Time | Teacher Activities | Learner Activities | Digital Resources |
 |---|---:|---|---|---|
-| Introduction | 5 min | 세계 여러 나라의 인사 문화를 소개하고 학습 목표를 제시한다. | 다양한 나라의 인사 문화에 대한 배경지식과 경험을 공유한다. | PPT |
-| Learning Activity 1 (Vocabulary) | 15 min | 본문에 등장하는 핵심 어휘를 소개하고, 앱을 활용한 어휘 학습 활동을 안내한다. | 앱을 활용하여 핵심 어휘의 의미를 학습하고 어휘 관련 문제를 풀며 이해도를 확인한다. | Vocabulary Learning App |
-| Learning Activity 2 (Reading) | 20 min | 앞서 학습한 어휘를 바탕으로 본문을 읽도록 안내하고, 필요한 경우 학습을 지원한다. | 학습한 어휘를 바탕으로 본문을 읽고 내용을 파악하며, 독해 문제를 해결한다. | Reading Learning App |
-| Review and Assessment | 5 min | 핵심 어휘와 본문의 주요 내용을 복습하고 학습 결과에 대한 피드백을 제공한다. | 학습한 어휘와 본문 내용을 복습하고 퀴즈를 통해 자신의 이해도를 확인한다. | Review Quiz |
+| Introduction | 5 min | Introduce greeting customs around the world and present the learning objectives. | Share their prior knowledge of different greeting customs. | PPT |
+| Learning Activity 1 (Vocabulary) | 15 min | Introduce key vocabulary from the reading passage and guide students through vocabulary activities. | Learn the meanings of key vocabulary and complete vocabulary exercises using the app. | Vocabulary learning app |
+| Learning Activity 2 (Reading) | 20 min | Guide students to read the passage using the vocabulary they have learned. Provide support when needed. | Read the passage, apply their vocabulary knowledge, and answer reading comprehension questions. | Reading learning app |
+| Review and Assessment | 5 min | Review key vocabulary and the main content of the passage. Provide feedback on students' answers. | Review the vocabulary and complete a short quiz to check their understanding. | Review quiz |
 | **Total** | **45 min** | | | |
 
 ## 4. Learning Activities
 
-### 4.1. Learning Focus 1: [Language Learning Area]
+### 4.1. Learning Focus 1: [Vocabulary]
 
 **Activity Title:** [Title]
 
