@@ -33,8 +33,6 @@ By the end of the lesson, students will be able to:
 [Describe the overall sequence of your lesson.
 Adjust the stages and time allocation as needed.]
 
-## 3. Lesson Plan
-
 | Stage | Time | Teacher Activities | Learner Activities | Digital Resources |
 |---|---:|---|---|---|
 | Introduction | 5 min | Introduce greeting customs around the world and present the learning objectives. | Share their prior knowledge of different greeting customs. | PPT |
@@ -47,7 +45,7 @@ Adjust the stages and time allocation as needed.]
 
 ### 4.1. Learning Focus 1: [Vocabulary]
 
-**Activity Title:** [Title]
+**Activity Title:** Say Hello to New Words!
 
 **Learning Objective**
 
@@ -58,29 +56,37 @@ By the end of the lesson, students will be able to:
 
 **Activity Description**
 
-[Briefly describe the activity and how it works.]
+Students learn key vocabulary from the reading passage using an interactive vocabulary learning app. The app provides three main features: pronunciation playback, meaning hiding, and vocabulary review. Students listen to the pronunciation of each word, hide its meaning to test their memory, and review unfamiliar words before moving on to the reading activity.
 
 **Teacher Activities**
 
-- [What will the teacher do?]
-- [How will the teacher guide or support learners?]
+- Introduce the key vocabulary and explain how to use the app.
+- Demonstrate the pronunciation playback, meaning-hiding, and review features.
+- Encourage students to listen to and repeat the pronunciation of each word.
+- Monitor students' learning progress and provide support when needed.
+
 
 **Learner Activities**
 
-- [What will the learners do?]
-- [How will they practice or demonstrate their learning?]
+- Learn the meanings of key vocabulary words.
+- Listen to and repeat the pronunciation of each word.
+- Hide the meanings and try to recall them independently.
+- Reveal the meanings to check their understanding.
+- Review unfamiliar or difficult words before reading the passage.
 
 **Digital Resources**
 
 - [Name or link of the app or digital resource]
-- [How does the resource support learning?]
+- Pronunciation Playback: Helps students recognize and practice the pronunciation of each word.
+- Meaning-Hiding Feature: Encourages active recall and independent vocabulary learning.
+- Review Feature: Allows students to repeatedly practice unfamiliar words and reinforce their vocabulary knowledge.
 
 **Assessment and Feedback**
 
-- Learners: [How will learners check their own learning?]
-- Teacher: [How will the teacher monitor and assess learning?]
+- Learners: Students check their vocabulary knowledge by hiding and revealing word meanings. They review unfamiliar words until they can recall their meanings independently.
+- Teacher: The teacher monitors students' participation and vocabulary understanding, identifies words that students find difficult, and provides additional explanations and pronunciation feedback when necessary.
 
-### 4.2. Learning Focus 2: [Language Learning Area]
+### 4.2. Learning Focus 2: [Reading]
 
 **Activity Title:** [Title]
 
