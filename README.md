@@ -43,7 +43,7 @@ Adjust the stages and time allocation as needed.]
 
 ## 4. Learning Activities
 
-### 4.1. Learning Focus 1: [Vocabulary]
+### 4.1. Learning Focus 1: Vocabulary
 
 **Activity Title:** Say Hello to New Words!
 
@@ -86,37 +86,62 @@ Students learn key vocabulary from the reading passage using an interactive voca
 - Learners: Students check their vocabulary knowledge by hiding and revealing word meanings. They review unfamiliar words until they can recall their meanings independently.
 - Teacher: The teacher monitors students' participation and vocabulary understanding, identifies words that students find difficult, and provides additional explanations and pronunciation feedback when necessary.
 
-### 4.2. Learning Focus 2: [Reading]
+### 4.2. Learning Focus 2: Reading
 
-**Activity Title:** [Title]
+**Activity Title:** Hello Around the World!
 
 **Learning Objective**
 
-[What will students learn through this activity?]
+By the end of the activity, students will be able to:
+
+- Apply their vocabulary knowledge to understand the reading passage.
+- Identify the main idea and specific details of the story.
+- Identify different greeting customs and understand their cultural meanings.
 
 **Activity Description**
 
-[Briefly describe the activity and how it works.]
+This activity consists of three stages: pre-reading, while-reading, and post-reading. Students first predict the content of the story using illustrations and explore different greeting customs. Then, they read the story scene by scene with audio and vocabulary support. Finally, they complete various comprehension activities to check and reinforce their understanding of the story.
 
 **Teacher Activities**
 
-- [What will the teacher do?]
-- [How will the teacher guide or support learners?]
+- Guide students to predict the content of the story using illustrations.
+- Encourage students to activate their prior knowledge of different greeting customs.
+- Explain how to use the reading app and its supporting features.
+- Encourage students to apply the vocabulary learned in Activity 1 while reading.
+- Monitor students' reading comprehension and provide support when needed.
+- Review students' answers and provide feedback.
 
 **Learner Activities**
 
-- [What will the learners do?]
-- [How will they practice or demonstrate their learning?]
+1. Pre-reading
+   - Look at illustrations from each scene and predict the content of the story.
+   - Match countries with their greeting customs based on prior knowledge.
 
+2. While-reading
+   - Read the story scene by scene and navigate between scenes at their own pace.
+   - Listen to the audio while following the highlighted sentences.
+   - Click on unfamiliar words to check their meanings and pronunciations.
+   - Apply previously learned vocabulary to understand the story.
+
+3. Post-reading
+   - Arrange the events of the story in the correct order.
+   - Complete true-or-false and multiple-choice comprehension quizzes.
+   - Match countries with their greeting customs based on the reading passage.
+   
 **Digital Resources**
 
 - [Name or link of the app or digital resource]
-- [How does the resource support learning?]
-
+- Scene Illustrations: Help students predict the content and activate prior knowledge.
+- Scene Navigation: Allows students to read and review the story at their own pace.
+- Audio Playback and Sentence Highlighting: Help students follow the text while listening.
+- Clickable Vocabulary: Provides immediate access to word meanings and pronunciations.
+- Interactive Quizzes: Help students check and reinforce their reading comprehension.
+  
 **Assessment and Feedback**
 
-- Learners: [How will learners check their own learning?]
-- Teacher: [How will the teacher monitor and assess learning?]
+- Learners: Students check their understanding through story sequencing, true-or-false questions, multiple-choice questions, and matching activities. They identify their mistakes and revisit relevant parts of the reading passage.
+
+- Teacher: The teacher monitors students' participation and quiz responses to assess their reading comprehension. Based on students' responses, the teacher provides additional explanations and feedback on misunderstood vocabulary, story details, and greeting customs.
 
 ## 5. Website Structure
 
@@ -205,6 +230,6 @@ and developing digital learning resources.]
 
 ---
 
-*Designed by Group [Number]*
+*Designed by Group 5*
 
 *Digital Literacy and English Education | Fall 2026*
