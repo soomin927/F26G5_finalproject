@@ -169,40 +169,38 @@ and website design.]
 
 Consider the following questions:
 
-- Why did you choose these two learning focuses?
-- How are the two learning focuses connected?
-- Why did you choose these particular learning activities?
-- How do digital resources enhance students' learning?
-- What makes your lesson suitable for the target learners?
+- We selected vocabulary and reading as the two main learning focuses because vocabulary knowledge is essential for reading comprehension. Students may struggle to understand the main ideas and specific details of a text when they encounter unfamiliar words.
+- The vocabulary activities prepare students for the reading activities by introducing key words from the text. Students can then encounter and understand these words in meaningful contexts during reading. This connection helps students move beyond simple word memorization toward contextual understanding.
+- The vocabulary activities include a diagnostic test, flashcards, interactive quizzes, and review activities to support personalized learning and active recall. Rather than limiting vocabulary according to students' overall proficiency levels, the diagnostic test helps identify words that individual students need to review.
+The reading activities are organized into three stages: pre-reading, while-reading, and post-reading. These stages help students activate prior knowledge, understand the text, and check their reading comprehension.
+- Digital resources provide multimodal learning opportunities through images, text, and audio. Pronunciation playback, and clickable vocabulary reduce learning difficulties and allow students to learn at their own pace.
+- Our lesson is designed for first-year middle school students with intermediate English proficiency. Visual aids, audio support, and interactive activities help students understand vocabulary and reading passages more easily. Personalized vocabulary learning and self-paced reading activities accommodate individual differences in English proficiency. In addition, the travel theme and virtual passport are designed to increase students' motivation and engagement. Learning about greetings from different countries also helps students develop intercultural awareness through familiar, real-life situations.
 
 ## 8. Group Reflection
 
 [Reflect on your experience of designing a lesson
 and developing digital learning resources.]
 
-- What did your group learn from this project?
-- What challenges did you encounter, and how did you address them?
-- What would you improve before using this lesson
-  in an actual classroom?
+- Through this project, we learned that digital learning resources should be designed based on learners' needs and learning objectives rather than simply incorporating various technological features. We also learned the importance of connecting vocabulary learning with reading comprehension and providing personalized learning opportunities. In addition, we realized that AI-generated resources require continuous evaluation and revision from an educational perspective.
+- One of the main challenges was figuring out how to meaningfully connect vocabulary learning and reading comprehension rather than treating them as separate activities. To solve this problem, we designed vocabulary activities to prepare students for the reading task so that students can encounter the words they have previously learned in meaningful contexts while reading.
+- Before using this lesson in an actual classroom, we would conduct a pilot test with target learners to evaluate the difficulty of the activities, the usability of the website, and the time required for each task. We would also improve the accuracy of audio playback, sentence highlighting, and learning record collection. Based on students' performance and feedback, we would adjust the activities and provide more appropriate individualized learning support.
 
 ## 9. Resources and AI Use
 
 ### Learning Materials and References
 
-- [Textbook information]
-- [External learning materials or websites, if used]
-- [Other references, if applicable]
+- [Textbook information (https://mk316.github.io/Lessons/lessons/lesson3/Lesson3.html#reading)]
+- [External learning materials or websites, if used (https://g2miniproject.streamlit.app/)] 
 
 ### Digital Tools
 
 - Streamlit
 - GitHub
-- [Other tools, if used]
 
 ### Generative AI
 
-- AI tools used: [Names of AI tools]
-- Conversation share link(s): [Insert link(s)]
+- AI tools used: [ChatGPT]
+- Conversation share link(s): [Insert link(s) (https://chatgpt.com/share/6b1811f2-d744-83ee-9998-40968295a880)]
 - Conversation log PDF(s): [Filename(s) or link(s)]
 
 ## 10. Final Project Checklist
