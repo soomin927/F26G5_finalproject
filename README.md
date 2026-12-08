@@ -30,9 +30,6 @@ By the end of the lesson, students will be able to:
 
 ## 3. Lesson Plan
 
-[Describe the overall sequence of your lesson.
-Adjust the stages and time allocation as needed.]
-
 | Stage | Time | Teacher Activities | Learner Activities | Digital Resources |
 |---|---:|---|---|---|
 | Introduction | 5 min | Introduce greeting customs around the world and present the learning objectives. | Share their prior knowledge of different greeting customs. | PPT |
