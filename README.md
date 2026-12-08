@@ -14,7 +14,7 @@
 | Lesson duration |  45 minutes |
 | Learning Focus 1 | Reading |
 | Learning Focus 2 | Vocabulary |
-| Streamlit website | [Website link] |
+| Streamlit website | [[Website link]](https://hello-to-new-world.streamlit.app/) |
 | Video tour | [Video link] |
 
 ## 2. Lesson Overview
