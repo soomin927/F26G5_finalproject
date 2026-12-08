@@ -39,10 +39,10 @@ left,right=st.columns(2)
 with left:
     st.subheader('📚 Vocabulary')
     st.write('Learn new words · Listen · Flashcards · Quiz · Review')
-    st.page_link('pages/1_Vocabulary.py',label='Vocabulary 시작',icon='📚',disabled='student_id' not in st.session_state)
+    st.page_link('1_Vocabulary.py',label='Vocabulary 시작',icon='📚',disabled='student_id' not in st.session_state)
 with right:
     st.subheader('📖 Reading')
     st.write('Pre-reading → While-reading → Post-reading')
-    st.page_link('pages/2_Reading.py',label='Reading 시작',icon='📖',disabled='student_id' not in st.session_state)
+    st.page_link('2_Reading.py',label='Reading 시작',icon='📖',disabled='student_id' not in st.session_state)
 st.divider()
-st.page_link('pages/3_Teacher.py',label='Teacher Dashboard · 교사용',icon='🔒')
+st.page_link('3_Teacher.py',label='Teacher Dashboard · 교사용',icon='🔒')
