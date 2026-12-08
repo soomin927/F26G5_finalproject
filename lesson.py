@@ -1,9 +1,16 @@
 from pathlib import Path
+from shutil import copyfile
+from tempfile import TemporaryDirectory
 import streamlit as st
 from streamlit.components.v1 import declare_component
 from db import init_db, save_progress
 
-_component=declare_component('world_tour_activity',path=str(Path(__file__).resolve().parent/'frontend'))
+# Serve only the three public HTML files, never the SQLite database or secrets.
+_root = Path(__file__).resolve().parent
+_assets = TemporaryDirectory(prefix='world-tour-frontend-')
+for filename in ('index.html', 'vocabulary.html', 'reading.html'):
+    copyfile(_root / filename, Path(_assets.name) / filename)
+_component = declare_component('world_tour_activity', path=_assets.name)
 
 def show_lesson(module):
     init_db()
