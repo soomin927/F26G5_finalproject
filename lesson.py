@@ -9,7 +9,7 @@ def show_lesson(module):
     init_db()
     if 'student_id' not in st.session_state:
         st.info('메인 화면에서 먼저 여권을 발급해 주세요.')
-        st.page_link('streamlit_app.py',label='홈으로 돌아가기',icon='🏠')
+        st.page_link('home.py',label='홈으로 돌아가기',icon='🏠')
         st.stop()
     sid=st.session_state.student_id
     key='lesson_'+module+'_'+sid
@@ -29,4 +29,4 @@ def show_lesson(module):
             except Exception:
                 st.session_state[key+'_error']='서버 저장에 실패했습니다'
             st.rerun()
-    st.page_link('streamlit_app.py',label='홈 / 다른 활동으로 이동',icon='🏠')
+    st.page_link('home.py',label='홈 / 다른 활동으로 이동',icon='🏠')
