@@ -142,16 +142,15 @@ This activity consists of three stages: pre-reading, while-reading, and post-rea
 
 ## 5. Website Structure
 
-[Introduce the main pages of your Streamlit website
-and explain how they relate to your lesson plan.
-Add or remove pages as needed.]
+The Streamlit website consists of four main pages designed to support 
+vocabulary learning, reading comprehension, and assessment.
 
 | Page | Main Content and Function |
 |---|---|
-| Home | [Lesson introduction and navigation] |
-| [Page title] | [Content and purpose] |
-| [Page title] | [Content and purpose] |
-| [Page title] | [Content and purpose] |
+| Home | Introduces the lesson topic, learning objectives, and website navigation. |
+| Vocabulary | Provides a diagnostic vocabulary test, word images, meanings, pronunciation playback, flashcards, interactive quizzes, and review activities to help students acquire key vocabulary before reading. |
+| Reading | Provides pre-reading, while-reading, and post-reading activities, including scene illustrations, audio playback, sentence highlighting, clickable vocabulary, and reading comprehension quizzes. |
+| Teacher Dashboard | Allows teachers to monitor students' learning progress, vocabulary test results, and reading comprehension responses to provide individualized feedback and additional learning support. |
 
 ## 6. Video Tour
 
