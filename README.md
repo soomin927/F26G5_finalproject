@@ -73,7 +73,7 @@ Students learn key vocabulary from the reading passage using an interactive voca
 
 **Digital Resources**
 
-- [Name or link of the app or digital resource]
+- [[Name or link of the app or digital resource](https://hello-to-new-world.streamlit.app/Vocabulary)]
 - Pronunciation Playback: Helps students recognize and practice the pronunciation of each word.
 - Meaning-Hiding Feature: Encourages active recall and independent vocabulary learning.
 - Review Feature: Allows students to repeatedly practice unfamiliar words and reinforce their vocabulary knowledge.
@@ -127,7 +127,7 @@ This activity consists of three stages: pre-reading, while-reading, and post-rea
    
 **Digital Resources**
 
-- [Name or link of the app or digital resource]
+- [[Name or link of the app or digital resource](https://hello-to-new-world.streamlit.app/Reading)]
 - Scene Illustrations: Help students predict the content and activate prior knowledge.
 - Scene Navigation: Allows students to read and review the story at their own pace.
 - Audio Playback and Sentence Highlighting: Help students follow the text while listening.
