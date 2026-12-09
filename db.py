@@ -1,94 +1,144 @@
-"""Server-side SQLite storage. Never commit the database to GitHub."""
-import sqlite3
+"""Data storage adapter for the existing Streamlit lessons.
+SUPABASE_DB_URL selects Supabase PostgreSQL; unset selects local SQLite.
+Never expose the database URL in frontend code or commit it to GitHub.
+"""
+import os
 import json
 import hashlib
-import os
+import sqlite3
+import tempfile
 from pathlib import Path
-from datetime import datetime, timezone
 from contextlib import contextmanager
+from datetime import datetime, timezone
+import db_sqlite as local
 
-DB = Path(os.environ.get('LESSON_DB_PATH', Path(__file__).resolve().parent / 'data' / 'learning_records.db'))
+
+def _url():
+    value = os.environ.get('SUPABASE_DB_URL', '').strip()
+    if value:
+        return value
+    try:
+        import streamlit as st
+        return str(st.secrets.get('SUPABASE_DB_URL', '')).strip()
+    except ImportError:
+        return ''
+    except Exception as exc:
+        if isinstance(exc, FileNotFoundError) or type(exc).__name__ == 'StreamlitSecretNotFoundError':
+            return ''
+        raise
+
+
+def backend_name():
+    return 'Supabase (PostgreSQL)' if _url() else 'SQLite (local)'
+
 
 def now():
     return datetime.now(timezone.utc).isoformat(timespec='seconds')
 
+
 @contextmanager
-def connect():
-    DB.parent.mkdir(parents=True, exist_ok=True)
-    conn = sqlite3.connect(DB, timeout=15)
-    conn.row_factory = sqlite3.Row
-    conn.execute('PRAGMA foreign_keys=ON')
-    conn.execute('PRAGMA busy_timeout=15000')
-    try:
-        with conn:
-            yield conn
-    finally:
-        conn.close()
+def _cloud():
+    import psycopg
+    from psycopg.rows import dict_row
+    # Session pooler URL, port 5432. No fallback on connection failure.
+    with psycopg.connect(_url(), sslmode='require', connect_timeout=10,
+                         row_factory=dict_row, prepare_threshold=None) as c:
+        yield c
+
 
 def init_db():
-    with connect() as c:
-        c.executescript('''
-        CREATE TABLE IF NOT EXISTS students (
-          student_id TEXT PRIMARY KEY, student_name TEXT NOT NULL, created_at TEXT NOT NULL
-        );
-        CREATE TABLE IF NOT EXISTS progress (
-          student_id TEXT NOT NULL REFERENCES students(student_id),
-          module TEXT NOT NULL CHECK(module IN ('vocabulary','reading')),
-          updated_at TEXT NOT NULL, snapshot TEXT NOT NULL,
-          PRIMARY KEY(student_id,module)
-        );
-        CREATE TABLE IF NOT EXISTS events (
-          student_id TEXT NOT NULL REFERENCES students(student_id),
-          module TEXT NOT NULL, event_id TEXT NOT NULL, event_time TEXT, event_type TEXT,
-          detail TEXT NOT NULL, PRIMARY KEY(student_id,module,event_id)
-        );
-        ''')
+    if not _url():
+        return local.init_db()
+    with _cloud() as c:
+        for table in ('students', 'progress', 'events'):
+            c.execute(f'SELECT 1 FROM world_tour.{table} LIMIT 0')
+
 
 def register(student_id, student_name):
-    with connect() as c:
-        c.execute('INSERT OR IGNORE INTO students VALUES (?,?,?)',(student_id,student_name,now()))
+    if not _url():
+        return local.register(student_id, student_name)
+    with _cloud() as c:
+        c.execute('INSERT INTO world_tour.students VALUES (%s,%s,%s) ON CONFLICT (student_id) DO NOTHING',
+                  (student_id, student_name, now()))
+
 
 def save_progress(student_id, module, snapshot):
-    if module not in ('vocabulary','reading') or not isinstance(snapshot,dict):
+    if not _url():
+        return local.save_progress(student_id, module, snapshot)
+    if module not in ('vocabulary', 'reading') or not isinstance(snapshot, dict):
         raise ValueError('잘못된 학습 기록')
-    raw=json.dumps(snapshot,ensure_ascii=False,separators=(',',':'),allow_nan=False)
-    if len(raw.encode('utf-8'))>2_000_000:
+    raw = json.dumps(snapshot, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
+    if len(raw.encode('utf-8')) > 2_000_000:
         raise ValueError('기록 용량 한도 초과')
-    saved=now()
-    logs=snapshot.get('logs',[])
-    if not isinstance(logs,list):
+    logs = snapshot.get('logs', [])
+    if not isinstance(logs, list):
         raise ValueError('잘못된 이벤트 형식')
-    with connect() as c:
-        c.execute('''INSERT INTO progress VALUES (?,?,?,?)
-            ON CONFLICT(student_id,module) DO UPDATE SET updated_at=excluded.updated_at,snapshot=excluded.snapshot''',
-            (student_id,module,saved,raw))
-        for index, event in enumerate(logs):
-            if not isinstance(event,dict):
-                continue
-            detail=json.dumps(event,ensure_ascii=False,sort_keys=True,allow_nan=False)
-            eid=hashlib.sha256((str(index)+':'+detail).encode()).hexdigest()
-            c.execute('INSERT OR IGNORE INTO events VALUES (?,?,?,?,?,?)',
-                (student_id,module,eid,str(event.get('time','')),str(event.get('type','')),detail))
+    saved = now()
+    rows = []
+    for index, event in enumerate(logs):
+        if not isinstance(event, dict):
+            continue
+        detail = json.dumps(event, ensure_ascii=False, sort_keys=True, allow_nan=False)
+        eid = hashlib.sha256((str(index) + ':' + detail).encode()).hexdigest()
+        rows.append((student_id, module, eid, str(event.get('time', '')),
+                     str(event.get('type', '')), detail))
+    with _cloud() as c:
+        c.execute('''INSERT INTO world_tour.progress VALUES (%s,%s,%s,%s)
+            ON CONFLICT (student_id,module) DO UPDATE SET
+            updated_at=EXCLUDED.updated_at,snapshot=EXCLUDED.snapshot''',
+                  (student_id, module, saved, raw))
+        if rows:
+            with c.cursor() as cur:
+                cur.executemany('''INSERT INTO world_tour.events VALUES (%s,%s,%s,%s,%s,%s)
+                    ON CONFLICT (student_id,module,event_id) DO NOTHING''', rows)
     return saved
 
+
 def all_progress():
-    with connect() as c:
-        return [dict(r) for r in c.execute('''SELECT s.student_id,s.student_name,s.created_at,p.module,p.updated_at,p.snapshot
-            FROM students s LEFT JOIN progress p USING(student_id) ORDER BY s.created_at DESC''')]
+    if not _url():
+        return local.all_progress()
+    with _cloud() as c:
+        return c.execute('''SELECT s.student_id,s.student_name,s.created_at,p.module,p.updated_at,p.snapshot
+            FROM world_tour.students s LEFT JOIN world_tour.progress p USING(student_id)
+            ORDER BY s.created_at DESC''').fetchall()
+
 
 def all_events(student_id=None):
-    with connect() as c:
-        q='''SELECT e.student_id,s.student_name,e.module,e.event_time,e.event_type,e.detail
-            FROM events e JOIN students s USING(student_id)'''
-        return [dict(r) for r in c.execute(q+(' WHERE e.student_id=?' if student_id else '')+' ORDER BY e.event_time', (student_id,) if student_id else ())]
+    if not _url():
+        return local.all_events(student_id)
+    q = '''SELECT e.student_id,s.student_name,e.module,e.event_time,e.event_type,e.detail
+           FROM world_tour.events e JOIN world_tour.students s USING(student_id)'''
+    with _cloud() as c:
+        if student_id:
+            return c.execute(q+' WHERE e.student_id=%s ORDER BY e.event_time', (student_id,)).fetchall()
+        return c.execute(q+' ORDER BY e.event_time').fetchall()
+
 
 def backup_bytes():
-    # SQLite's backup API creates a consistent copy, even while students are working.
-    import tempfile
-    with tempfile.TemporaryDirectory() as folder:
-        path=Path(folder)/'backup.db'
-        with connect() as source:
-            target=sqlite3.connect(path)
-            try: source.backup(target)
-            finally: target.close()
+    if not _url():
+        return local.backup_bytes()
+    # Export a consistent cloud snapshot in the same SQLite format as before.
+    tables = {
+        'students': ('student_id','student_name','created_at'),
+        'progress': ('student_id','module','updated_at','snapshot'),
+        'events': ('student_id','module','event_id','event_time','event_type','detail'),
+    }
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / 'backup.db'
+        target = sqlite3.connect(path)
+        try:
+            target.executescript('''
+                PRAGMA foreign_keys=ON;
+                CREATE TABLE students(student_id TEXT PRIMARY KEY, student_name TEXT NOT NULL, created_at TEXT NOT NULL);
+                CREATE TABLE progress(student_id TEXT NOT NULL REFERENCES students(student_id), module TEXT NOT NULL CHECK(module IN ('vocabulary','reading')), updated_at TEXT NOT NULL, snapshot TEXT NOT NULL, PRIMARY KEY(student_id,module));
+                CREATE TABLE events(student_id TEXT NOT NULL REFERENCES students(student_id), module TEXT NOT NULL, event_id TEXT NOT NULL, event_time TEXT, event_type TEXT, detail TEXT NOT NULL, PRIMARY KEY(student_id,module,event_id));
+            ''')
+            with _cloud() as c, target:
+                c.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY')
+                for table, cols in tables.items():
+                    rows = c.execute(f'SELECT {",".join(cols)} FROM world_tour.{table}')
+                    target.executemany(f'INSERT INTO {table} VALUES ({",".join("?" for _ in cols)})',
+                                       (tuple(row[k] for k in cols) for row in rows))
+        finally:
+            target.close()
         return path.read_bytes()
