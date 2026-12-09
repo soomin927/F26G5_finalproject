@@ -169,6 +169,42 @@ def _local_passport_table(c):
         locked_until INTEGER NOT NULL DEFAULT 0)''')
 
 
+    if 'passport_number' not in {r['name'] for r in c.execute('PRAGMA table_info(passport_credentials)')}:
+        c.execute('ALTER TABLE passport_credentials ADD COLUMN passport_number TEXT')
+    c.execute('CREATE UNIQUE INDEX IF NOT EXISTS passport_credentials_number_unique ON passport_credentials(passport_number)')
+
+
+def _ensure_passport_number(c, sid, cloud):
+    # Serialize number allocation, including migration of older accounts.
+    if cloud:
+        c.execute('SELECT pg_advisory_xact_lock(735240913)')
+    schema = 'world_tour.' if cloud else ''
+    p = '%s' if cloud else '?'
+    row = c.execute(f'SELECT passport_number FROM {schema}passport_credentials WHERE student_id={p}', (sid,)).fetchone()
+    if row is None:
+        raise ValueError('Passport credentials not found')
+    if row['passport_number']:
+        return row['passport_number']
+    used = {r['passport_number'] for r in c.execute(f'SELECT passport_number FROM {schema}passport_credentials WHERE passport_number IS NOT NULL')}
+    available = [str(n) for n in range(1000, 10000) if str(n) not in used]
+    if not available:
+        raise ValueError('Passport number capacity reached')
+    number = secrets.choice(available)
+    c.execute(f'UPDATE {schema}passport_credentials SET passport_number={p} WHERE student_id={p}', (number, sid))
+    return number
+
+
+def get_passport_number(student_id):
+    if _url():
+        with _cloud() as c:
+            return _ensure_passport_number(c, student_id, True)
+    local.init_db()
+    with local.connect() as c:
+        c.execute('BEGIN IMMEDIATE')
+        _local_passport_table(c)
+        return _ensure_passport_number(c, student_id, False)
+
+
 def create_passport(student_name, pin):
     name = student_name.strip()
     if not name or len(name) > 40 or not valid_pin(pin):
@@ -181,12 +217,15 @@ def create_passport(student_name, pin):
             c.execute('INSERT INTO world_tour.students VALUES (%s,%s,%s)', (sid, name, now()))
             c.execute('''INSERT INTO world_tour.passport_credentials (student_id,salt,pin_hash)
                          VALUES (%s,%s,%s)''', (sid,salt,digest))
+            _ensure_passport_number(c, sid, True)
     else:
         local.init_db()
         with local.connect() as c:
+            c.execute('BEGIN IMMEDIATE')
             _local_passport_table(c)
             c.execute('INSERT INTO students VALUES (?,?,?)', (sid,name,now()))
             c.execute('INSERT INTO passport_credentials (student_id,salt,pin_hash) VALUES (?,?,?)', (sid,salt,digest))
+            _ensure_passport_number(c, sid, False)
     return sid, name
 
 
@@ -209,21 +248,32 @@ def _verify_passport(c, sid, pin, cloud):
     return (sid,row['student_name']) if ok else None
 
 
-def authenticate_passport(passport, pin):
-    if not valid_pin(pin):
-        return None
+def _resolve_passport(c, passport, cloud):
+    if re.fullmatch(r'[1-9][0-9]{3}', passport):
+        schema = 'world_tour.' if cloud else ''
+        p = '%s' if cloud else '?'
+        row = c.execute(f'SELECT student_id FROM {schema}passport_credentials WHERE passport_number={p}', (passport,)).fetchone()
+        return row['student_id'] if row is not None else None
     try:
-        sid = str(uuid.UUID(passport.strip()))
-    except (ValueError,AttributeError):
+        return str(uuid.UUID(passport))
+    except (ValueError, AttributeError):
         return None
+
+
+def authenticate_passport(passport, pin):
+    if not valid_pin(pin) or not isinstance(passport, str):
+        return None
+    passport = passport.strip()
     if _url():
         with _cloud() as c:
-            return _verify_passport(c,sid,pin,True)
+            sid = _resolve_passport(c, passport, True)
+            return _verify_passport(c, sid, pin, True) if sid else None
     local.init_db()
     with local.connect() as c:
-        _local_passport_table(c)
         c.execute('BEGIN IMMEDIATE')
-        return _verify_passport(c,sid,pin,False)
+        _local_passport_table(c)
+        sid = _resolve_passport(c, passport, False)
+        return _verify_passport(c, sid, pin, False) if sid else None
 
 
 def load_progress(student_id, module):
