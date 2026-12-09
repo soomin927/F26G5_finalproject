@@ -142,3 +142,102 @@ def backup_bytes():
         finally:
             target.close()
         return path.read_bytes()
+
+# Resume Learning: random passport identifier + salted PIN hash. Credentials
+# are never included in a learning snapshot, dashboard or normal data export.
+import hmac
+import secrets
+import time
+import uuid
+import re
+
+_PIN_ITERATIONS = 600_000
+
+
+def _pin_digest(pin, salt):
+    return hashlib.pbkdf2_hmac('sha256', pin.encode('ascii'), bytes.fromhex(salt), _PIN_ITERATIONS).hex()
+
+
+def valid_pin(pin):
+    return isinstance(pin, str) and re.fullmatch(r'[0-9]{6,12}', pin) is not None
+
+
+def _local_passport_table(c):
+    c.execute('''CREATE TABLE IF NOT EXISTS passport_credentials (
+        student_id TEXT PRIMARY KEY REFERENCES students(student_id), salt TEXT NOT NULL,
+        pin_hash TEXT NOT NULL, failed_attempts INTEGER NOT NULL DEFAULT 0,
+        locked_until INTEGER NOT NULL DEFAULT 0)''')
+
+
+def create_passport(student_name, pin):
+    name = student_name.strip()
+    if not name or len(name) > 40 or not valid_pin(pin):
+        raise ValueError('Invalid passport details')
+    sid = str(uuid.uuid4())
+    salt = secrets.token_hex(16)
+    digest = _pin_digest(pin, salt)
+    if _url():
+        with _cloud() as c:
+            c.execute('INSERT INTO world_tour.students VALUES (%s,%s,%s)', (sid, name, now()))
+            c.execute('''INSERT INTO world_tour.passport_credentials (student_id,salt,pin_hash)
+                         VALUES (%s,%s,%s)''', (sid,salt,digest))
+    else:
+        local.init_db()
+        with local.connect() as c:
+            _local_passport_table(c)
+            c.execute('INSERT INTO students VALUES (?,?,?)', (sid,name,now()))
+            c.execute('INSERT INTO passport_credentials (student_id,salt,pin_hash) VALUES (?,?,?)', (sid,salt,digest))
+    return sid, name
+
+
+def _verify_passport(c, sid, pin, cloud):
+    p = '%s' if cloud else '?'
+    schema = 'world_tour.' if cloud else ''
+    row = c.execute(f'''SELECT a.salt,a.pin_hash,a.failed_attempts,a.locked_until,s.student_name
+                        FROM {schema}passport_credentials a JOIN {schema}students s USING(student_id)
+                        WHERE a.student_id={p}''' + (' FOR UPDATE OF a' if cloud else ''), (sid,)).fetchone()
+    if row is None:
+        return None
+    t = int(time.time())
+    if row['locked_until'] > t:
+        return None
+    ok = hmac.compare_digest(_pin_digest(pin,row['salt']),row['pin_hash'])
+    attempts = 0 if ok else (0 if row['locked_until'] else row['failed_attempts']) + 1
+    locked = t + 300 if attempts >= 5 else 0
+    c.execute(f'''UPDATE {schema}passport_credentials SET failed_attempts={p},locked_until={p}
+                  WHERE student_id={p}''', (attempts,locked,sid))
+    return (sid,row['student_name']) if ok else None
+
+
+def authenticate_passport(passport, pin):
+    if not valid_pin(pin):
+        return None
+    try:
+        sid = str(uuid.UUID(passport.strip()))
+    except (ValueError,AttributeError):
+        return None
+    if _url():
+        with _cloud() as c:
+            return _verify_passport(c,sid,pin,True)
+    local.init_db()
+    with local.connect() as c:
+        _local_passport_table(c)
+        c.execute('BEGIN IMMEDIATE')
+        return _verify_passport(c,sid,pin,False)
+
+
+def load_progress(student_id, module):
+    if module not in ('vocabulary','reading'):
+        raise ValueError('Unknown lesson')
+    if _url():
+        with _cloud() as c:
+            row = c.execute('SELECT snapshot,updated_at FROM world_tour.progress WHERE student_id=%s AND module=%s', (student_id,module)).fetchone()
+    else:
+        with local.connect() as c:
+            row = c.execute('SELECT snapshot,updated_at FROM progress WHERE student_id=? AND module=?', (student_id,module)).fetchone()
+    if row is None:
+        return None, ''
+    snapshot = json.loads(row['snapshot'])
+    if not isinstance(snapshot,dict):
+        raise ValueError('Invalid saved learning state')
+    return snapshot, row['updated_at']
