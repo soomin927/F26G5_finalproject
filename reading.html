@@ -120,8 +120,18 @@ const postQuiz = [{"q": "1. Where is Hajun from?", "options": ["Korea", "the USA
 const LS_KEY = 'reading-world-app-v2'+(LESSON_ID?':'+LESSON_ID:'');
 function defaultState(){return {stage:0,unlocked:0,prePredictions:{},preMatches:{},preChecked:false,currentScene:0,sceneRead:Array(6).fill(false),postAnswers:{},postMatches:{},writing:'',exampleShown:false,logs:[]}}
 let state=loadState();
-function loadState(){try{const raw=localStorage.getItem(LS_KEY);if(!raw)return defaultState();return Object.assign(defaultState(), JSON.parse(raw));}catch(e){return defaultState();}}
-function saveState(){try{localStorage.setItem(LS_KEY,JSON.stringify(state))}catch(e){}renderDashboard();renderNav();lessonSend();}
+function loadState(){
+  if(LESSON_ID){
+    const info=parent.lessonStudent;
+    if(!info || !('snapshot' in info))throw Error('Missing server state');
+    if(info.snapshot===null)return defaultState();
+    const saved=JSON.parse(JSON.stringify(info.snapshot));
+    if(!saved || !Array.isArray(saved.logs) || !Array.isArray(saved.sceneRead) || saved.sceneRead.length!==6 || !Number.isInteger(saved.stage) || saved.stage<0 || saved.stage>2 || !Number.isInteger(saved.currentScene) || saved.currentScene<0 || saved.currentScene>=6 || !saved.prePredictions || !saved.preMatches || !saved.postAnswers || !saved.postMatches || typeof saved.writing!=='string')throw Error('Invalid server state');
+    return Object.assign(defaultState(),saved);
+  }
+  try{const raw=localStorage.getItem(LS_KEY);if(!raw)return defaultState();return Object.assign(defaultState(), JSON.parse(raw));}catch(e){return defaultState();}
+}
+function saveState(){if(!LESSON_ID)try{localStorage.setItem(LS_KEY,JSON.stringify(state))}catch(e){}renderDashboard();renderNav();lessonSend();}
 function logEvent(type,detail={}){state.logs.push({time:new Date().toISOString(),type,...detail});saveState();}
 function $(s){return document.querySelector(s)}
 function stageLabel(i){return ['1. Pre-reading','2. While-reading','3. Post-reading'][i]}
@@ -133,7 +143,7 @@ function showSections(){$('#preSection').classList.toggle('hidden',state.stage!=
 function optionLabel(opt){return {'bow':'bow','hongi':'hongi (코·이마 맞대기)','la bise':'la bise (볼 인사)','shake hands':'shake hands','wai':'wai (두 손 모으기)'}[opt]||opt}
 function escapeHtml(str){return String(str??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
 function escapeJs(str){return String(str??'').replace(/\\/g,'\\\\').replace(/'/g,"\\'")}
-function resetAll(){if(!confirm('정말 처음부터 다시 시작할까요? 저장된 진행 상황이 초기화됩니다.'))return; stopSpeaking(); localStorage.removeItem(LS_KEY); state=defaultState(); renderAll();lessonSend();}
+function resetAll(){if(!confirm('정말 처음부터 다시 시작할까요? 저장된 진행 상황이 초기화됩니다.'))return; stopSpeaking(); if(!LESSON_ID)try{localStorage.removeItem(LS_KEY)}catch(e){} state=defaultState(); renderAll();lessonSend();}
 function toast(msg){let el=document.getElementById('toastMsg'); if(!el){el=document.createElement('div'); el.id='toastMsg'; el.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#173067;color:#fff;padding:10px 14px;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.15);z-index:999'; document.body.appendChild(el);} el.textContent=msg; el.style.display='block'; clearTimeout(window.__t); window.__t=setTimeout(()=>el.style.display='none',2200);}
 function renderPre(){$('#preSection').innerHTML=`<div class="topbar"><div><span class="tag">STEP 1</span><h2>Pre-reading · 읽기 전에 예측해 보기</h2><p class="small">장면을 보고 내용을 예상해 보세요.</p></div><div class="actions"><button class="gold" onclick="checkPreMatch()">나라-인사법 확인하기</button><button class="primary" onclick="finishPre()">While-reading으로 이동</button></div></div><div class="note"><b>활동 A.</b> 장면별 삽화를 보고 어떤 상황일지 예상해 보세요.<br><b>활동 B.</b> 나라와 인사 방법을 먼저 연결해 보며 본문 내용을 추측해 봅시다.</div><div class="scene-grid">${scenes.map((scene,idx)=>`<div class="scene-card"><img src="${scene.image}" alt="${scene.title} 삽화"><div class="caption"><h3>${scene.title}</h3><p>${scene.short}</p><label for="pred-${idx}">이 장면에서는 어떤 인사 상황이 나올까요?</label><input id="pred-${idx}" type="text" value="${escapeHtml(state.prePredictions[idx]||'')}" placeholder="예: 미국 친구가 손을 내밀며 악수할 것 같아요." oninput="updatePrediction(${idx}, this.value)"></div></div>`).join('')}</div><div style="margin-top:26px"><h3>나라별 인사 방법 미리 매칭하기</h3><p class="small">정답을 몰라도 괜찮아요. 먼저 추측해 보며 호기심을 가져봅시다.</p><div class="match-grid">${preMatchItems.map((item,idx)=>`<div class="match-item"><label for="prematch-${idx}">${item.country}</label><select id="prematch-${idx}" onchange="updatePreMatch('${escapeJs(item.country)}', this.value)"><option value="">고르세요</option>${greetingOptions.map(opt=>`<option value="${opt}" ${state.preMatches[item.country]===opt?'selected':''}>${optionLabel(opt)}</option>`).join('')}</select></div>`).join('')}</div><div id="preMatchFeedback" style="margin-top:14px"></div></div>`;}
 function finishPre(){unlockNext(1); state.stage=1; saveState(); showSections();}
@@ -189,7 +199,7 @@ document.getElementById('resetBtn').addEventListener('click',resetAll); document
 window.goStage=goStage; window.finishPre=finishPre; window.updatePrediction=updatePrediction; window.updatePreMatch=updatePreMatch; window.checkPreMatch=checkPreMatch; window.finishWhile=finishWhile; window.goScene=goScene; window.prevScene=prevScene; window.nextScene=nextScene; window.markSceneRead=markSceneRead; window.speakScene=speakScene; window.speakAllScenes=speakAllScenes; window.stopSpeaking=stopSpeaking; window.openWordPopup=openWordPopup; window.closeWordPopup=closeWordPopup; window.speakSingleWord=speakSingleWord; window.answerPostQuestion=answerPostQuestion; window.updatePostMatch=updatePostMatch; window.checkPostMatch=checkPostMatch; window.saveWriting=saveWriting; window.toggleExample=toggleExample;
 function lessonSnapshot(){return JSON.parse(JSON.stringify(state));}
 window.lessonSnapshot=lessonSnapshot;
-if(LESSON_ID){lessonSend();}
+if(LESSON_ID && parent.lessonStudent.snapshot===null){lessonSend();}
 </script>
 </body>
 </html>
