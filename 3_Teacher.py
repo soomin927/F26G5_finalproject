@@ -5,7 +5,7 @@ import hmac
 import time
 import os
 import streamlit as st
-from db import init_db, all_progress, all_events, backup_bytes
+from db import init_db, all_progress, all_events, backup_bytes, backend_name
 
 st.set_page_config(page_title='Teacher Dashboard',page_icon='🔒',layout='wide')
 st.title('👩‍🏫 Teacher Dashboard')
@@ -34,6 +34,7 @@ if st.button('교사 로그아웃'):
     st.session_state.teacher_authenticated=False
     st.rerun()
 init_db()
+st.caption('Data storage: '+backend_name())
 if st.button('🔄 최신 기록 새로고침'):
     st.rerun()
 
@@ -111,8 +112,13 @@ else:
     st.download_button('선택 학생 활동 기록 CSV',csv_bytes(events),'student_events.csv','text/csv')
     st.download_button('전체 학생 활동 기록 CSV',csv_bytes(all_events()),'all_events.csv','text/csv')
 st.divider()
-st.warning('Community Cloud의 SQLite 데이터는 재시작/재배포 시 유실될 수 있습니다. 수업 직후 백업하세요. 이 화면의 기록은 학습용으로, 클라이언트에서 전달된 결과이므로 공식 성적 인증용으로 적합하지 않습니다.')
-if st.button('SQLite 백업 준비'):
+if backend_name() == 'Supabase (PostgreSQL)':
+    st.info('학습 기록은 Supabase의 PostgreSQL에 저장됩니다. 필요할 때 CSV 또는 SQLite 형식으로 백업할 수 있습니다.')
+else:
+    st.warning('현재 SQLite 모드입니다. Community Cloud 재시작/재배포 시 로컬 기록이 유실될 수 있습니다. 수업 직후 백업하세요.')
+st.caption('학습 기록은 클라이언트에서 전달된 결과이므로 공식 성적 인증용으로 적합하지 않습니다.')
+if st.button('SQLite 형식 백업 준비'):
     st.session_state.teacher_backup=backup_bytes()
-if st.session_state.get('teacher_backup'):
+    st.session_state.teacher_backup_backend=backend_name()
+if st.session_state.get('teacher_backup') and st.session_state.get('teacher_backup_backend') == backend_name():
     st.download_button('SQLite 데이터베이스 다운로드',st.session_state.teacher_backup,'learning_records.db','application/octet-stream')
