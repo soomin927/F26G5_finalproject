@@ -49,6 +49,18 @@ def show_lesson(module):
     # On a rerun, any pending value is available in Session State. This also
     # covers a value restored without a callback. Revision checking deduplicates.
     _save_result(sid, module, key)
+    # Streamlit 1.55 dims stale elements during a rerun. Keep the lesson
+    # iframe readable without changing reruns or the database save protocol.
+    st.html("""
+    <style>
+      .stElementContainer:has(iframe) {
+        transition: none !important;
+      }
+      .stElementContainer[data-stale="true"]:has(iframe) {
+        opacity: 1 !important;
+      }
+    </style>
+    """)
     st.caption('학습 기록이 자동 저장됩니다. 페이지를 떠나기 전 저장 완료 표시를 확인해 주세요.')
     _component(
         module=module,
