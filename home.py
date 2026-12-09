@@ -1,5 +1,5 @@
 import streamlit as st
-from world_tour_storage import init_db, create_passport, authenticate_passport, valid_pin, load_progress
+from world_tour_storage import init_db, create_passport, authenticate_passport, valid_pin, load_progress, get_passport_number
 
 init_db()
 st.markdown('''<div style="padding:32px;border-radius:24px;background:linear-gradient(125deg,#172c68,#354fbe,#7847cf);color:white;"><div style="color:#ffe784;letter-spacing:.15em;font-weight:bold;">✈ ENGLISH WORLD TOUR · LESSON 3</div><h1 style="color:white;margin:12px 0">Say Hello to New World!</h1><p>Explore the world, learn English, and make new friends!</p>🌏 🇰🇷 ─── ✈ ─── 🇺🇸 ─── 🇫🇷 ─── 🇳🇿 ─── 🇹🇭</div>''',unsafe_allow_html=True)
@@ -35,9 +35,9 @@ if 'student_id' not in st.session_state:
                         st.session_state.student_name = name
                         st.rerun()
     with return_tab:
-        st.caption('새 여권 발급 기능으로 만든 여권 번호와 PIN을 사용하세요. 기존 PIN 없는 기록은 교사용 화면에 보존됩니다.')
+        st.caption('4자리 여권 번호와 PIN을 입력하세요. 이전에 발급받은 긴 여권 번호도 사용할 수 있습니다.')
         with st.form('passport_return', clear_on_submit=True):
-            passport = st.text_input('PASSPORT NUMBER / 여권 번호', max_chars=36)
+            passport = st.text_input('PASSPORT NUMBER / 여권 번호', max_chars=36, placeholder='예: 4827')
             pin = st.text_input('PIN', type='password', max_chars=12)
             if st.form_submit_button('✈ Continue My Journey', type='primary'):
                 try:
@@ -53,7 +53,14 @@ if 'student_id' not in st.session_state:
 else:
     st.success(f"Welcome, {st.session_state.student_name}! 🛂")
     st.caption('다음에 이어서 학습하려면 아래 여권 번호와 PIN을 꼭 보관하세요. 공유하지 마세요.')
-    st.code(st.session_state.student_id, language=None)
+    try:
+        number = get_passport_number(st.session_state.student_id)
+    except Exception:
+        st.warning('4자리 여권 번호를 불러오지 못했습니다. 기존 여권 번호로 로그인할 수 있습니다. 담당 교사에게 문의해 주세요.')
+        st.code(st.session_state.student_id, language=None)
+    else:
+        st.markdown('**Passport Number / 여권 번호**')
+        st.code(number, language=None)
     st.caption('학습 기록은 자동 저장됩니다. 종료하기 전 서버 저장 완료 표시를 확인하세요.')
     labels = {'vocabulary':['출발 테스트','단어 학습','플래시카드','단어 시험','오답노트','여행 결과'],
               'reading':['Pre-reading','While-reading','Post-reading']}
