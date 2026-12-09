@@ -5,7 +5,7 @@
 <iframe id="lesson" title="English learning activity" allow="autoplay"></iframe>
 <script>
 const frame=document.getElementById('lesson'), status=document.getElementById('status'), submit=document.getElementById('submit');
-let identity='', latest=null, lastSerialized='', pending=null, timer=null, sequence=0, acknowledged='';
+let identity='', latest=null, lastSerialized='', pending=null, timer=null, sequence=0, acknowledged='', received=false, restoring=false;
 function send(type,extra={}){window.parent.postMessage({isStreamlitMessage:true,type,...extra},'*');}
 function publish(force=false){if(!latest)return;const serialized=JSON.stringify(latest);if(!force&&serialized===lastSerialized)return;lastSerialized=serialized;const revision=Date.now()+'-'+(++sequence)+'-'+Math.random().toString(36).slice(2);pending=revision;status.textContent='서버에 학습 기록 저장 중…';send('streamlit:setComponentValue',{value:{revision,snapshot:latest},dataType:'json'});}
 function size(){try{const h=frame.contentDocument.body.scrollHeight; if(h>0){const height=Math.max(600,Math.min(1450,h+20));frame.style.height=height+'px';send('streamlit:setFrameHeight',{height:height+105});}}catch(e){send('streamlit:setFrameHeight',{height:1160})}}
@@ -14,14 +14,29 @@ window.addEventListener('message',e=>{
    const a=e.data.args||{};
    if(!['vocabulary','reading'].includes(a.module)||!a.student_id)return;
    const id=a.student_id+':'+a.module;
-   if(identity!==id){identity=id;window.lessonStudent={name:a.student_name};document.getElementById('student').textContent=a.student_name;latest=null;pending=null;lastSerialized='';acknowledged='';submit.disabled=true;frame.src=a.module+'.html?sid='+encodeURIComponent(a.student_id);}
-   if(a.ack&&a.ack===pending&&a.ack!==acknowledged){acknowledged=a.ack;status.textContent='✓ 서버 저장 완료 · '+(a.saved_at||'');}
+   if(identity!==id){
+     clearTimeout(timer); identity=id; restoring=!!a.initial_snapshot; received=false;
+     window.lessonStudent={name:a.student_name,snapshot:a.initial_snapshot??null};
+     document.getElementById('student').textContent=a.student_name;
+     latest=null;pending=null;lastSerialized=restoring?JSON.stringify(a.initial_snapshot):'';acknowledged='';submit.disabled=true;
+     status.textContent=restoring?'저장된 학습 기록 불러오는 중…':'학습 기록 연결 중…';
+     frame.src=a.module+'.html?sid='+encodeURIComponent(a.student_id);
+   }
+   if(a.ack&&a.ack===pending&&a.ack!==acknowledged){acknowledged=a.ack;if(latest&&JSON.stringify(latest)===lastSerialized){status.textContent='✓ 서버 저장 완료 · '+(a.saved_at||'');}}
    if(a.error){status.textContent='저장 오류: '+a.error+' · 다시 저장을 눌러 주세요.';}
    return;
  }
- if(e.source===frame.contentWindow&&e.origin===location.origin&&e.data?.type==='lesson:snapshot'&&e.data.snapshot){latest=e.data.snapshot;submit.disabled=false;if(JSON.stringify(latest)!==lastSerialized){status.textContent='변경 내용 저장 대기 중…';clearTimeout(timer);timer=setTimeout(()=>publish(),300);}}
+ if(e.source===frame.contentWindow&&e.origin===location.origin&&e.data?.type==='lesson:snapshot'&&e.data.snapshot){received=true;latest=e.data.snapshot;submit.disabled=false;if(JSON.stringify(latest)!==lastSerialized){status.textContent='변경 내용 저장 대기 중…';clearTimeout(timer);timer=setTimeout(()=>publish(),300);}}
 });
-frame.addEventListener('load',()=>{try{const doc=frame.contentDocument;if(doc?.body){new ResizeObserver(size).observe(doc.body);size();}const s=frame.contentWindow.lessonSnapshot?.();if(s){latest=s;submit.disabled=false;publish();}}catch(e){size()}});
+frame.addEventListener('load',()=>{try{
+ const doc=frame.contentDocument;if(doc?.body){new ResizeObserver(size).observe(doc.body);size();}
+ const s=frame.contentWindow.lessonSnapshot?.();
+ if(!s){if(identity)status.textContent='학습 기록을 열지 못했습니다. 새로고침 후 다시 시도해 주세요.';return;}
+ if(received)return;
+ latest=s;submit.disabled=false;
+ if(restoring){lastSerialized=JSON.stringify(s);status.textContent='✓ 이전 학습 기록 복원 완료 · 이어서 학습하세요.';}
+ else publish();
+}catch(e){size();status.textContent='학습 화면을 불러오지 못했습니다.';}});
 submit.addEventListener('click',()=>{try{latest=frame.contentWindow.lessonSnapshot?.()||latest}catch(e){}clearTimeout(timer);publish(true)});
 send('streamlit:componentReady',{apiVersion:1});send('streamlit:setFrameHeight',{height:1160});
 </script></body></html>
