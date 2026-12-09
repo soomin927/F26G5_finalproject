@@ -7,7 +7,7 @@
 | Item | Description |
 |---|---|
 | Group | Group 5 |
-| Members | 송수민 (Leader) 오소민 이다영 |
+| Members | 송수민(Leader) 오소민 이다영 |
 | Selected textbook lesson | Lesson 3 |
 | Lesson topic | Hello Around the World |
 | Target learners | 중학교 1학년 중급 |
@@ -15,7 +15,7 @@
 | Learning Focus 1 | Reading |
 | Learning Focus 2 | Vocabulary |
 | Streamlit website | [[Website link]](https://hello-to-new-world.streamlit.app/) |
-| Video tour | [Video link] |
+| Video tour | [Video link] (https://www.youtube.com/watch?v=kH8ZaL9qd4U)|
 
 ## 2. Lesson Overview
 
@@ -148,24 +148,23 @@ vocabulary learning, reading comprehension, and assessment.
 | Page | Main Content and Function |
 |---|---|
 | Home | Introduces the lesson topic, learning objectives, and website navigation. |
+| Welcome Aboard! (Introduction Video) | Provides an introductory video that presents the website's main features, explains how to navigate the learning activities, and helps students become familiar with the website before starting their learning journey. |
 | Vocabulary | Provides a diagnostic vocabulary test, word images, meanings, pronunciation playback, flashcards, interactive quizzes, and review activities to help students acquire key vocabulary before reading. |
-| Reading | Provides pre-reading, while-reading, and post-reading activities, including scene illustrations, audio playback, sentence highlighting, clickable vocabulary, and reading comprehension quizzes. |
+| Reading | Provides pre-reading, while-reading, and post-reading activities, including scene illustrations, audio playback, sentence highlighting, clickable vocabulary, reading comprehension quizzes, and a short writing activity. |
 | Teacher Dashboard | Allows teachers to monitor students' learning progress, vocabulary test results, and reading comprehension responses to provide individualized feedback and additional learning support. |
 
 ## 6. Video Tour
 
-- **Video title:** [Title]
-- **Duration:** [3–5 minutes]
+- **Video title:** [Welcome Aboard! ]
+- **Duration:** [6 minutes]
 - **Language:** English
-- **Video link:** [Insert link]
+- **Video link:** [Insert link (https://www.youtube.com/watch?v=kH8ZaL9qd4U)]
 
-[Briefly describe what visitors can learn from your
-guided tour of the website.]
+[This guided tour introduces the website’s main features and explains how to navigate the Vocabulary and Reading sections. Visitors can explore interactive learning activities, including vocabulary quizzes, flashcards, and three stages of reading activities. The video also shows how digital resources support independent learning and provide immediate feedback. Visitors can learn how teachers can monitor students’ learning progress through the Teacher Dashboard.]
 
 ## 7. Design Rationale
 
-[Explain the educational reasons behind your lesson
-and website design.]
+[Our lesson integrates vocabulary learning and reading comprehension to help students understand the text more effectively. The travel-themed website encourages students' motivation and engagement. Interactive activities, images, audio, and immediate feedback support self-directed learning at each student's own pace. The Teacher Dashboard enables teachers to monitor students' progress and provide individualized feedback.]
 
 Consider the following questions:
 
@@ -178,8 +177,7 @@ The reading activities are organized into three stages: pre-reading, while-readi
 
 ## 8. Group Reflection
 
-[Reflect on your experience of designing a lesson
-and developing digital learning resources.]
+[Through this project, we learned how to integrate vocabulary and reading activities into a coherent lesson using digital resources. One of our main challenges was connecting vocabulary learning with reading comprehension in a meaningful way. We addressed this challenge by designing sequential activities that help students apply what they have learned. Before using the website in an actual classroom, we would like to improve its usability based on students' feedback.]
 
 - Through this project, we learned that digital learning resources should be designed based on learners' needs and learning objectives rather than simply incorporating various technological features. We also learned the importance of connecting vocabulary learning with reading comprehension and providing personalized learning opportunities. In addition, we realized that AI-generated resources require continuous evaluation and revision from an educational perspective.
 - One of the main challenges was figuring out how to meaningfully connect vocabulary learning and reading comprehension rather than treating them as separate activities. To solve this problem, we designed vocabulary activities to prepare students for the reading task so that students can encounter the words they have previously learned in meaningful contexts while reading.
@@ -189,8 +187,8 @@ and developing digital learning resources.]
 
 ### Learning Materials and References
 
-- [Textbook information (https://mk316.github.io/Lessons/lessons/lesson3/Lesson3.html#reading)]
-- [External learning materials or websites, if used (https://g2miniproject.streamlit.app/)] 
+- [Textbook information](https://mk316.github.io/Lessons/lessons/lesson3/Lesson3.html#reading)
+- [External learning materials or websites](https://g2miniproject.streamlit.app/)
 
 ### Digital Tools
 
@@ -200,27 +198,27 @@ and developing digital learning resources.]
 ### Generative AI
 
 - AI tools used: [ChatGPT]
-- Conversation share link(s): [Insert link(s) (https://chatgpt.com/share/6b1811f2-d744-83ee-9998-40968295a880)]
-- Conversation log PDF(s): [Filename(s) or link(s)]
+- Conversation share link(s): [ChatGPT Conversation](https://chatgpt.com/share/6b1811f2-d744-83ee-9998-40968295a880)
+- Conversation log PDF(s): [Conversation_Share_Link.pdf](./Conversation_Share_Link.pdf)
 
 ## 10. Final Project Checklist
 
-- [ ] Selected a textbook lesson
-- [ ] Identified two complementary learning focuses
-- [ ] Defined clear learning objectives
-- [ ] Developed a lesson plan
-- [ ] Built a multipage Streamlit app
-- [ ] Integrated digital learning activities
-- [ ] Tested page navigation and external links
-- [ ] Tested all learning activities and functions
-- [ ] Checked classroom usability
-- [ ] Deployed the app to Streamlit Cloud
-- [ ] Created a 3–5 minute video tour in English
-- [ ] Added the video link to the website
-- [ ] Prepared two representative activity demonstrations
-- [ ] Prepared the group presentation
-- [ ] Prepared AI conversation share links and PDFs for submission
-- [ ] Submit Final project link and files online
+- [x] Selected a textbook lesson
+- [x] Identified two complementary learning focuses
+- [x] Defined clear learning objectives
+- [x] Developed a lesson plan
+- [x] Built a multipage Streamlit app
+- [x] Integrated digital learning activities
+- [x] Tested page navigation and external links
+- [x] Tested all learning activities and functions
+- [x] Checked classroom usability
+- [x] Deployed the app to Streamlit Cloud
+- [x] Created a 3–5 minute video tour in English
+- [x] Added the video link to the website
+- [x] Prepared two representative activity demonstrations
+- [x] Prepared the group presentation
+- [x] Prepared AI conversation share links and PDFs for submission
+- [x] Submit Final project link and files online
 
 ---
 
