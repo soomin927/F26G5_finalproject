@@ -5,7 +5,7 @@ import hmac
 import time
 import os
 import streamlit as st
-from db import init_db, all_progress, all_events, backup_bytes, backend_name
+from world_tour_storage import init_db, all_progress, all_events, backup_bytes, backend_name
 
 st.set_page_config(page_title='Teacher Dashboard',page_icon='🔒',layout='wide')
 st.title('👩‍🏫 Teacher Dashboard')
