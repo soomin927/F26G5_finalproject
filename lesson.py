@@ -4,7 +4,7 @@ from tempfile import TemporaryDirectory
 
 import streamlit as st
 from streamlit.components.v1 import declare_component
-from db import init_db, save_progress, load_progress
+from world_tour_storage import init_db, save_progress, load_progress
 
 # Only public HTML assets are served by the custom component.
 _root = Path(__file__).resolve().parent
