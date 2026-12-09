@@ -52,7 +52,7 @@ const btn=(label,action,cls='',data='')=>`<button type="button" class="${cls}" d
 const progress=(n,total)=>`<div class="meter" role="progressbar" aria-valuenow="${n}" aria-valuemin="0" aria-valuemax="${total}"><span style="width:${total?n/total*100:0}%"></span></div>`;
 function warn(t){$('#notice').textContent=t;$('#notice').classList.remove('hidden')}
 function toast(t){$('#status').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('#status').textContent='',3200)}
-function save(){try{localStorage.setItem(PREFIX+S.id,JSON.stringify(S));sessionStorage.setItem(PREFIX+'current',S.id)}catch(e){warn('브라우저 저장이 제한되어 있습니다. 창을 닫기 전에 CSV를 저장하세요.')};lessonSend()}
+function save(){if(!LESSON_ID){try{localStorage.setItem(PREFIX+S.id,JSON.stringify(S));sessionStorage.setItem(PREFIX+'current',S.id)}catch(e){warn('브라우저 저장이 제한되어 있습니다. 창을 닫기 전에 CSV를 저장하세요.')}}lessonSend()}
 function log(type,id=null,extra={}){S.logs.push({time:new Date().toISOString(),type,word:id===null?'':WORDS[id].en,...extra});save()}
 function start(name){const id=globalThis.crypto?.randomUUID?.()||Date.now()+'-'+Math.random().toString(36).slice(2);S={id,name,started:new Date().toISOString(),page:0,unlocked:0,known:[],studied:[],flashKnown:[],wrong:{},logs:[],stamps:[],scores:[],quiz:null,flash:null};hidden=false;search='';focusOnly=false;S.quiz=makeQuiz('level',shuffle(ALL).slice(0,5),'mc-ko');log('passport');render()}
 function passport(){app.innerHTML=`<section class="panel center"><span class="tag">BOARDING PASS · 01</span><h2>여행을 시작해 볼까요?</h2><p>나만의 영어 여행 여권을 만들어 보세요.</p><form id="passportForm" class="passport"><div style="font-size:50px">🌐</div><h2>PASSPORT</h2><p>WORLD VOCABULARY EXPLORER</p><div class="passport-page"><div style="font-size:42px">🧑‍✈️</div><label for="studentName">NAME / 학생 이름</label><input id="studentName" name="studentName" maxlength="40" required autocomplete="off" placeholder="예: 김하준"><p class="small" style="color:#52647b">수업에서 안내한 이름 또는 학습용 별칭을 입력하세요.</p><b>DESTINATION:</b> WORLD TOUR 🌏</div><p class="small">이름과 학습 기록은 이 브라우저에 저장됩니다. 결과 CSV는 선생님께 직접 제출할 수 있어요.</p><button type="submit" class="primary">✈ 여권 발급 및 여행 시작</button></form></section>`}
@@ -85,12 +85,22 @@ app.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='passportF
 app.addEventListener('input',e=>{if(e.target.id==='search'){search=e.target.value;wordGrid()}});
 app.addEventListener('change',e=>{if(e.target.id==='rate')rate=Number(e.target.value)});
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-action]');if(!b||b.disabled||!S)return;const a=b.dataset.action,id=Number(b.dataset.id);switch(a){case 'nav':{const i=Number(b.dataset.i);if(i<=S.unlocked){if(i===0&&S.quiz?.kind!=='level'){toast('출발 테스트는 이미 완료했어요.');break}go(i)}break}case 'new':if(confirm('새 여권을 발급할까요? 현재 기록은 먼저 CSV로 저장하는 것을 권장합니다.')){try{sessionStorage.removeItem(PREFIX+'current')}catch(e){}S=null;render()}break;case 'answer':{const q=S.quiz?.questions[S.quiz.index];if(q)answer(q.choices[Number(b.dataset.choice)]);break}case 'skip':answer('',true);break;case 'next':next();break;case 'goStudy':stamp('DEPARTURE');go(1);break;case 'hide':hidden=!hidden;studyView();break;case 'filter':focusOnly=!focusOnly;search='';studyView();break;case 'speak':speak(id);break;case 'study':if(S.studied.includes(id)){S.studied=S.studied.filter(x=>x!==id);log('study_uncheck',id)}else{S.studied.push(id);log('study_check',id)}studyView();break;case 'goFlash':stamp('WORLD TOUR');if(!S.flash)newFlash(focus());go(2);break;case 'flip':S.flash.back=!S.flash.back;save();render();break;case 'flashMark':flashMark(b.dataset.known==='1');break;case 'flashMiss':newFlash(S.flash.missed);render();break;case 'flashRestart':newFlash(focus());render();break;case 'flashAll':newFlash(ALL);render();break;case 'goQuiz':S.quiz=null;go(3);break;case 'startQuiz':launch('main',$('#quizScope').value==='all'?ALL:focus(),$('#quizMode').value);break;case 'goWrong':if(S.quiz?.kind==='review'&&S.quiz.done)S.quiz=null;go(4);break;case 'startReview':launch('review',pending(),'mixed');break;case 'goReport':go(5);break;case 'quizBack':if(S.quiz?.done||confirm('현재 시험을 종료할까요? 이미 기록된 응답은 저장됩니다.'))quizBack();break;case 'export':exportCSV();break}});
-try{const id=sessionStorage.getItem(PREFIX+'current');if(id){const data=localStorage.getItem(PREFIX+id);if(data)S=JSON.parse(data)}}catch(e){warn('브라우저 저장 기능을 사용할 수 없습니다. 결과를 CSV로 저장하세요.')}
+if(!LESSON_ID)try{const id=sessionStorage.getItem(PREFIX+'current');if(id){const data=localStorage.getItem(PREFIX+id);if(data)S=JSON.parse(data)}}catch(e){warn('브라우저 저장 기능을 사용할 수 없습니다. 결과를 CSV로 저장하세요.')}
 function lessonSnapshot(){return S ? JSON.parse(JSON.stringify(S)) : null;}
 window.lessonSnapshot=lessonSnapshot;
 if(LESSON_ID){
   const b=document.querySelector('[data-action="new"]');if(b)b.hidden=true;
-  if(!S)start(lessonName());else {S.name=lessonName();render();lessonSend();}
+  // The authenticated server snapshot is authoritative, not browser storage.
+  try{
+    const info=parent.lessonStudent;
+    if(!info || !('snapshot' in info))throw Error('Missing server state');
+    if(info.snapshot===null){start(lessonName());}
+    else{
+      const saved=JSON.parse(JSON.stringify(info.snapshot));
+      if(!saved || !Array.isArray(saved.logs) || !Array.isArray(saved.known) || !Array.isArray(saved.studied) || !Array.isArray(saved.flashKnown) || !Array.isArray(saved.scores) || !Array.isArray(saved.stamps) || !saved.wrong || !Number.isInteger(saved.page) || saved.page<0 || saved.page>5 || !Number.isInteger(saved.unlocked) || saved.unlocked<saved.page || saved.unlocked>5)throw Error('Invalid server state');
+      S=saved;S.name=lessonName();render();
+    }
+  }catch(e){S=null;warn('저장된 학습 기록을 불러올 수 없습니다. 새로고침하거나 담당 교사에게 문의해 주세요.');app.textContent='학습 기록 보호를 위해 화면을 열지 않았습니다.';}
 }else render();
 </script>
 </body>
