@@ -1,5 +1,5 @@
 import streamlit as st
-from db import init_db, create_passport, authenticate_passport, valid_pin, load_progress
+from world_tour_storage import init_db, create_passport, authenticate_passport, valid_pin, load_progress
 
 init_db()
 st.markdown('''<div style="padding:32px;border-radius:24px;background:linear-gradient(125deg,#172c68,#354fbe,#7847cf);color:white;"><div style="color:#ffe784;letter-spacing:.15em;font-weight:bold;">✈ ENGLISH WORLD TOUR · LESSON 3</div><h1 style="color:white;margin:12px 0">Say Hello to New World!</h1><p>Explore the world, learn English, and make new friends!</p>🌏 🇰🇷 ─── ✈ ─── 🇺🇸 ─── 🇫🇷 ─── 🇳🇿 ─── 🇹🇭</div>''',unsafe_allow_html=True)
