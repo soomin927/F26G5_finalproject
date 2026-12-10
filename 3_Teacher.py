@@ -9,57 +9,29 @@ from world_tour_storage import init_db, all_progress, all_events, backup_bytes, 
 
 st.set_page_config(page_title='Teacher Dashboard',page_icon='🔒',layout='wide')
 st.title('👩‍🏫 Teacher Dashboard')
-# Shared teacher account for classroom demonstrations. Credentials are server-side only.
-def teacher_setting(key):
-    try:
-        return str(st.secrets.get(key, os.environ.get(key, '')))
-    except Exception:
-        return str(os.environ.get(key, ''))
-
-teacher_id = teacher_setting('TEACHER_ID').strip()
-password = teacher_setting('TEACHER_PASSWORD')
-AUTH_KEY = 'teacher_login_v2'
-
-
-def clear_teacher_session():
-    for key in (AUTH_KEY, 'teacher_authenticated', 'teacher_backup', 'teacher_backup_backend'):
-        st.session_state.pop(key, None)
-
-
-if not teacher_id or len(password) < 12 or password == 'REPLACE_WITH_A_STRONG_PASSWORD':
-    clear_teacher_session()
-    st.error('관리자 설정에서 TEACHER_ID와 12자 이상의 TEACHER_PASSWORD를 설정해 주세요.')
+try:
+    password=str(st.secrets['TEACHER_PASSWORD'])
+except Exception:
+    password=os.environ.get('TEACHER_PASSWORD','')
+if len(password)<12 or password=='REPLACE_WITH_A_STRONG_PASSWORD':
+    st.error('관리자 설정에서 12자 이상의 TEACHER_PASSWORD를 설정해야 교사 화면을 열 수 있습니다.')
     st.stop()
-
-# A change to the configured credentials invalidates the old authenticated session.
-credential_marker = hmac.digest(password.encode('utf-8'),
-                                ('teacher-login-v2:' + teacher_id).encode('utf-8'), 'sha256')
-auth_marker = st.session_state.get(AUTH_KEY)
-if not isinstance(auth_marker, bytes) or not hmac.compare_digest(auth_marker, credential_marker):
-    clear_teacher_session()
-    st.subheader('Teacher Login')
-    st.caption('교사용 ID와 비밀번호를 입력해 주세요. 학생 여권과는 별도입니다.')
-    with st.form('teacher_login_v2_form', clear_on_submit=True):
-        entered_id = st.text_input('Teacher ID / 교사용 ID')
-        entered_password = st.text_input('Password / 비밀번호', type='password')
-        if st.form_submit_button('로그인 / Sign in'):
-            if time.time() < st.session_state.get('teacher_retry_at', 0):
+# Basic shared-password access, appropriate for a limited classroom demo.
+if not st.session_state.get('teacher_authenticated'):
+    with st.form('teacher_login',clear_on_submit=True):
+        entered=st.text_input('교사용 비밀번호',type='password')
+        if st.form_submit_button('로그인'):
+            if time.time()<st.session_state.get('teacher_retry_at',0):
                 st.warning('잠시 후 다시 시도해 주세요.')
+            elif hmac.compare_digest(entered.encode(),password.encode()):
+                st.session_state.teacher_authenticated=True
+                st.rerun()
             else:
-                id_ok = hmac.compare_digest(entered_id.strip().encode('utf-8'), teacher_id.encode('utf-8'))
-                password_ok = hmac.compare_digest(entered_password.encode('utf-8'), password.encode('utf-8'))
-                if id_ok and password_ok:
-                    st.session_state[AUTH_KEY] = credential_marker
-                    st.session_state.pop('teacher_retry_at', None)
-                    st.rerun()
-                else:
-                    st.session_state['teacher_retry_at'] = time.time() + 3
-                    st.error('교사용 ID 또는 비밀번호가 올바르지 않습니다.')
+                st.session_state.teacher_retry_at=time.time()+3
+                st.error('비밀번호가 올바르지 않습니다.')
     st.stop()
-
-st.caption('교사 계정으로 로그인되었습니다.')
-if st.button('교사 로그아웃 / Sign out'):
-    clear_teacher_session()
+if st.button('교사 로그아웃'):
+    st.session_state.teacher_authenticated=False
     st.rerun()
 init_db()
 st.caption('Data storage: '+backend_name())
